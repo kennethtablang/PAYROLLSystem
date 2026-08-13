@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+/*
+  Palette drawn from Philippine banknotes: the 1000-peso navy carries the chrome,
+  the 200-peso green marks money the employee receives, and flag red is reserved
+  strictly for destructive actions so it never loses its meaning.
+*/
+@theme {
+  --color-ink: #101a24;
+  --color-ink-70: #4a5866;
+  --color-ink-45: #7b8794;
+  --color-ink-25: #b4bcc4;
+
+  --color-rail: #131d2b;
+  --color-rail-lift: #1e2b3d;
+
+  --color-vault: #17427a;
+  --color-vault-lift: #2158a0;
+  --color-vault-wash: #eaf0f8;
+
+  --color-peso: #0a6b57;
+  --color-peso-wash: #e6f2ee;
+
+  --color-flag: #c0102e;
+  --color-flag-wash: #fbeaed;
+
+  --color-amber: #9a5b06;
+  --color-amber-wash: #fdf1e0;
+
+  --color-paper: #f6f7f5;
+  --color-card: #ffffff;
+
+  /* The greenbar: continuous-form accounting paper, alternating pale bands. */
+  --color-bar: #edf2ec;
+  --color-line: #dde1da;
+  --color-line-soft: #eaede7;
+
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /*
+    Every figure in a payroll system sits in a column that has to be scanned and
+    totalled, so digits are tabular by default rather than opt-in.
+  */
+  table,
+  .figure {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-vault-lift);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Section label: small, tracked-out, the vernacular of a form field on a BIR return. */
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-ink-45);
+  }
+
+  .greenbar tbody tr:nth-child(even) {
+    background: var(--color-bar);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

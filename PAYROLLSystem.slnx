@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="payrollsystem.client/payrollsystem.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="PAYROLLSystem.Server/PAYROLLSystem.Server.csproj" />
+  <Project Path="PAYROLLSystem.Tests/PAYROLLSystem.Tests.csproj" />
+</Solution>

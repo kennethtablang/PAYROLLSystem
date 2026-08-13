@@ -1,0 +1,11 @@
+@PAYROLLSystem.Server_HostAddress = http://localhost:5005
+
+### Liveness — is the process serving?
+GET {{PAYROLLSystem.Server_HostAddress}}/api/health
+Accept: application/json
+
+### Readiness — is the database reachable too?
+GET {{PAYROLLSystem.Server_HostAddress}}/api/health/ready
+Accept: application/json
+
+###
